@@ -1,1 +1,48 @@
-
+{
+  "name": "Game",
+  "type": "object",
+  "properties": {
+    "course_name": {
+      "type": "string",
+      "description": "Name of the golf course"
+    },
+    "holes_played": {
+      "type": "string",
+      "enum": [
+        "front_9",
+        "back_9",
+        "all_18"
+      ],
+      "description": "Which holes are being played"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the game"
+    },
+    "player_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs of players in this game"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_progress",
+        "completed"
+      ],
+      "default": "in_progress"
+    },
+    "notes": {
+      "type": "string",
+      "description": "General game notes"
+    }
+  },
+  "required": [
+    "course_name",
+    "holes_played",
+    "date"
+  ]
+}
